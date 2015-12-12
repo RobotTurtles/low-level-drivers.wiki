@@ -6,5 +6,6 @@ Before you start, please make sure you have the following:
 - A separate computer with a USB drive that you can use to burn the raspberry pi image
 
 # Getting started
-- Download the latest raspbian image here: https://www.raspberrypi.org/downloads/raspbian/
--- The latest version I have used was Kernal Version 4.1, released 2015-11-21
+- Download the latest raspbian image here: https://www.raspberrypi.org/downloads/raspbian/, The latest version I have used was Kernel Version 4.1, released 2015-11-21
+- Burn the image to the SD Card, details on how to do that are here: https://www.raspberrypi.org/documentation/installation/installing-images/README.md
+- Log into your raspberry pi, by default the userid is "pi" and the password is "raspberry". 
