@@ -16,12 +16,15 @@ Before you start, please make sure you have the following:
 - Determine your raspberry pi's ip address/hostname (You have to do this by either going to the config page for your wifi router, or if you are lucky you can just try using the "ping" command at a terminal to ping "rapsberrypi" and it *might* work)
 - "ssh" into your raspberry pi (windows users can use putty), using the hostname above
 - To log into your raspberry pi, by default the userid is "pi" and the password is "raspberry". 
+
 ## Configure your raspberry pi
 ### Ensuring everything is "up to date"
 First things first, you'll want to update your raspberry pi software to be "up to date", to do so, you'll want to do the following:
-1 type "sudo apt-get update", the screen should scroll past while it gets updates
-1 type "sudo apt-get upgrade", it will give you a prompt to ask if you really want to upgrade, hit "Y" for yes
+
+1. type "sudo apt-get update", the screen should scroll past while it gets updates
+1. type "sudo apt-get upgrade", it will give you a prompt to ask if you really want to upgrade, hit "Y" for yes
 
 ### Install necessary software
-There is a set of software that you need to have in the base for everything to work. These include things like git. Here is what you need to do:
-1 Install git, to do so you'll want to type "sudo apt-get install git", saying "Y" when prompted
+There is a set of software that you need to have in the base for everything to work. These include things like git. Here is what you need to do: 
+
+1. Install git, to do so you'll want to type "sudo apt-get install git", saying "Y" when prompted
