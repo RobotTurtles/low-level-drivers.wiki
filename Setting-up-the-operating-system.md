@@ -27,4 +27,11 @@ First things first, you'll want to update your raspberry pi software to be "up t
 ### Install necessary software
 There is a set of software that you need to have in the base for everything to work. These include things like git. Here is what you need to do: 
 
-1. Install git, to do so you'll want to type "sudo apt-get install git", saying "Y" when prompted
+#### Get Pip
+
+1.  sudo apt-get install python-dev
+1. curl -O https://bootstrap.pypa.io/get-pip.py
+1. sudo python get-pip.py
+
+#### Install OpenCV
+1. Install numpy: sudo pip install numpy
