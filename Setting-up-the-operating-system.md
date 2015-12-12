@@ -4,8 +4,24 @@ Before you start, please make sure you have the following:
 - A SD Card (that can fit your Pi), minimum recommended size is 8GB
 - A means to connect power the Raspberry Pi, and connect to the internet
 - A separate computer with a USB drive that you can use to burn the raspberry pi image
+- A computer with ssh capabilities (For windows, you can simply download putty: http://www.chiark.greenend.org.uk/~sgtatham/putty/
 
 # Getting started
+## Setup a bootable image
 - Download the latest raspbian image here: https://www.raspberrypi.org/downloads/raspbian/, The latest version I have used was Kernel Version 4.1, released 2015-11-21
 - Burn the image to the SD Card, details on how to do that are here: https://www.raspberrypi.org/documentation/installation/installing-images/README.md
-- Log into your raspberry pi, by default the userid is "pi" and the password is "raspberry". 
+- Congrats! You now have something you can boot with and log into
+## Connect to your Raspberry Pi
+- Connect your Raspberry Pi via an Ethernet cable to your network (Usually just plug it into your wifi router)
+- Determine your raspberry pi's ip address/hostname (You have to do this by either going to the config page for your wifi router, or if you are lucky you can just try using the "ping" command at a terminal to ping "rapsberrypi" and it *might* work)
+- "ssh" into your raspberry pi (windows users can use putty), using the hostname above
+- To log into your raspberry pi, by default the userid is "pi" and the password is "raspberry". 
+## Configure your raspberry pi
+### Ensuring everything is "up to date"
+First things first, you'll want to update your raspberry pi software to be "up to date", to do so, you'll want to do the following:
+1 type "sudo apt-get update", the screen should scroll past while it gets updates
+1 type "sudo apt-get upgrade", it will give you a prompt to ask if you really want to upgrade, hit "Y" for yes
+
+### Install necessary software
+There is a set of software that you need to have in the base for everything to work. These include things like git. Here is what you need to do:
+1 Install git, to do so you'll want to type "sudo apt-get install git", saying "Y" when prompted
