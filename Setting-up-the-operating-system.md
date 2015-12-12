@@ -24,7 +24,17 @@ First things first, you'll want to update your raspberry pi software to be "up t
 1. type "sudo apt-get update", the screen should scroll past while it gets updates
 1. type "sudo apt-get upgrade", it will give you a prompt to ask if you really want to upgrade, hit "Y" for yes
 
-### Install necessary software
+### [Optional] Configuring Wifi
+
+1. install "wicd-curses", "sudo apt-get install wicd-curses"
+1. uninstall dhcpcd5, "sudo apt-get remove dhcpcd5"
+1. Launch wicd-curses by running "sudo wicd-curses"
+1. Look for your wifi network, once you see it use the up/down arrows to highlight it
+1. Use the "right arrow" to "configure" the network, in particular if you use a wifi password, you'll want to enter it here. Also select "connect automatically". Hit "F10" to save.
+1. Type "C" (Note it being capital) to connect and verify it works, you should see in red text "connected" at the bottom of the screen
+1. Go ahead and exit out of wicd-cureses by typing "Q"
+
+### 
 There is a set of software that you need to have in the base for everything to work. These include things like git. Here is what you need to do: 
 
 #### Get Pip
