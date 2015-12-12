@@ -44,5 +44,17 @@ There is a set of software that you need to have in the base for everything to w
 1. curl -O https://bootstrap.pypa.io/get-pip.py
 1. sudo python get-pip.py
 
+#### Install Git
+
+#### 
+
+## Turtle Specific Basics
+### Install Servo Blaster
+#### Clone the turtle low level repository: 
+1. Go to your "home" directory on the pi (You can type "cd ~" to get there )
+1. Clone the low level repository via the following command: git clone https://github.com/RobotTurtles/low-level-drivers.git 
+
+
+
 #### Install OpenCV
 1. Install numpy: sudo pip install numpy
