@@ -51,11 +51,18 @@ There is a set of software that you need to have in the base for everything to w
 
 ## Turtle Specific Basics
 ### Install Servo Blaster
-#### Clone the turtle low level repository: 
 1. Go to your "home" directory on the pi (You can type "cd ~" to get there )
 1. Clone the low level repository via the following command: git clone https://github.com/RobotTurtles/low-level-drivers.git 
+1. cd into the "low-level-drivers/ServoBlaster/user" directory, "cd low-level-drivers/ServoBlaster/user"
+1. "Make" servod, "make servod"
+1. "Make Install", "sudo make install"
 
+### [Optional] Verify Servo Blaster is working
 
+1. Connect your raspberry pi to batteries and the servos (You don't need to seal the shell)
+1. on the command line, type the following: echo 1=60% > /dev/servoblaster
+1. The left motor should move
+1. To test the right motor, use: echo 0=60% > /dev/servoblaster
 
 #### Install OpenCV
 1. Install numpy: sudo pip install numpy
