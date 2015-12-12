@@ -46,7 +46,7 @@ There is a set of software that you need to have in the base for everything to w
 
 #### Install Git
 
-#### 
+1. sudo apt-get install git
 
 ## Turtle Specific Basics
 ### Install Servo Blaster
