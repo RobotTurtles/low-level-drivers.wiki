@@ -2,6 +2,7 @@
 Before you start, please make sure you have the following:
 - A Raspberry Pi (Currently Raspberry Pi 2 is preferred, though we are investigating the Raspberry Pi Zero. Any Pi should work)
 - A SD Card (that can fit your Pi), minimum recommended size is 8GB
+- [Optional] A raspberry pi compatible wifi card. We have used the Edimax EW-7811Un, : http://www.amazon.com/gp/product/B003MTTJOY
 - A means to connect power the Raspberry Pi, and connect to the internet
 - A separate computer with a USB drive that you can use to burn the raspberry pi image
 - A computer with ssh capabilities (For windows, you can simply download putty: http://www.chiark.greenend.org.uk/~sgtatham/putty/
