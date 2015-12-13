@@ -96,7 +96,7 @@ For this step, you'll need a screw driver that can fit your servos, as well as t
 1. ccmake ../
 1. Press "c" to start the configuration process.
 
-At this point, you'll need to change the options to match what our "official" CV is. I don't know what that will be yet, but here is a default config that should work:
+At this point, you'll need to change the options to match what our "official" CV is. The most important thing to change is to enable using opengl, this allows us to take advantage of the Pi's graphics processor. There are likely lots of other changes coming down the pipe, but the below will always reflect our "latest" and "greatest" understanding.
 
      ANT_EXECUTABLE                   ANT_EXECUTABLE-NOTFOUND                                       
      BUILD_CUDA_STUBS                 OFF                                                           
@@ -231,6 +231,9 @@ At this point, you'll need to change the options to match what our "official" CV
      WITH_WEBP                        ON                                                            
      WITH_XIMEA                       OFF                                                           
      WITH_XINE                        OFF                                                         
+
+
+Note: Hit "c" again after making any edits to be able to generate the code.
 
 Once you have the config file complete, use "g" to generate the makefile.
 
