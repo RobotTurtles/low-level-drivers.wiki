@@ -24,6 +24,10 @@ First things first, you'll want to update your raspberry pi software to be "up t
 
 1. type "sudo apt-get update", the screen should scroll past while it gets updates
 1. type "sudo apt-get upgrade", it will give you a prompt to ask if you really want to upgrade, hit "Y" for yes
+1. type "sudo apt-get install rpi-update", this will get the rpi-update software
+1. Reboot your pi, "sudo reboot"
+1. type "sudo rpi-update", this updates things to the latest firmware
+
 1. Run the Raspberry Config program to expand the file system to the size of your sd card: "sudo raspi-config"
 
 ### [Optional] Configuring Wifi
@@ -85,6 +89,9 @@ For this step, you'll need a screw driver that can fit your servos, as well as t
 1. Install numpy: "sudo pip install numpy" (Note this will take awhile, at least 30 minutes)
 
 #### Installing OpenCV
+
+Here is a reference url (Which I borrowed somewhat from):
+
 
 1. On the command line, first start by installing OpenCV build libraries: "sudo apt-get install libopencv-dev"
 1. make a directory: /home/pi/builds
