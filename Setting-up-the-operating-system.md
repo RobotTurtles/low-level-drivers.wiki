@@ -90,7 +90,7 @@ For this step, you'll need a screw driver that can fit your servos, as well as t
 
 #### Installing OpenCV
 
-Here is a reference url (Which I borrowed somewhat from):
+Here is a reference url (Which I borrowed somewhat from):http://www.pyimagesearch.com/2015/10/26/how-to-install-opencv-3-on-raspbian-jessie/
 
 
 1. On the command line, first start by installing OpenCV build libraries: "sudo apt-get install libopencv-dev"
