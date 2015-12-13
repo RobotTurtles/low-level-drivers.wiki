@@ -114,6 +114,7 @@ Note: We skip virtual environment setup, as we will be running this semi-autonom
     unzip opencv_contrib.zip
 
 ### Install Numpy
+Numpy takes about 30 minutes to install
 
     pip install numpy
 
