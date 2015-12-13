@@ -22,14 +22,14 @@ Before you start, please make sure you have the following:
 ### Ensuring everything is "up to date"
 First things first, you'll want to update your raspberry pi software to be "up to date", to do so, you'll want to do the following:
 
+1. Run the Raspberry Config program to expand the file system to the size of your sd card: "sudo raspi-config"
+1. Select the first option "Expand Filesystem"
+1. Say okay, and allow it to reboot
 1. type "sudo apt-get update", the screen should scroll past while it gets updates
 1. type "sudo apt-get upgrade", it will give you a prompt to ask if you really want to upgrade, hit "Y" for yes
 1. type "sudo apt-get install rpi-update", this will get the rpi-update software
+1. type "sudo rpi-update", this updates things to the latest firmware. Currently using rpi-4.1.
 1. Reboot your pi, "sudo reboot"
-1. type "sudo rpi-update", this updates things to the latest firmware
-
-1. Run the Raspberry Config program to expand the file system to the size of your sd card: "sudo raspi-config"
-
 ### [Optional] Configuring Wifi
 
 1. uninstall dhcpcd5, "sudo apt-get remove dhcpcd5" (This was causing a conflict with wicd-curses)
