@@ -144,3 +144,9 @@ Note, the "make" step below will take about 1.5 hours.
     ls -l /usr/local/lib/python2.7/dist-packages
 
 Verify that "cv2.so" is present
+
+## Install ZBar (ZBar Light)
+Install zbar libraries:
+
+    sudo apt-get install libzbar0 libzbar-dev
+    sudo pip install zbarlight
