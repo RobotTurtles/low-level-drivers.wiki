@@ -133,6 +133,8 @@ Note: We skip virtual environment setup, as we will be running this semi-autonom
 #### Verify Configuration File is correct
 
 #### Make and Install OpenCV
+Note, the "make" step below will take about 1.5 hours.
+
     make -j4
     sudo make install
     sudo ldconfig
