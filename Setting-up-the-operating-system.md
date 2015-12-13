@@ -172,7 +172,7 @@ At this point, you'll need to change the options to match what our "official" CV
      PYTHON2_EXECUTABLE               /usr/bin/python2.7                                            
      PYTHON2_INCLUDE_DIR              /usr/include/python2.7
      PYTHON2_INCLUDE_DIR2                                                                           
-     PYTHON2_LIBRARY                                                                                
+     PYTHON2_LIBRARY                  /usr/lib/arm-linux-gnueabihf/libpython2.7.so
      PYTHON2_LIBRARY_DEBUG                                                                          
      PYTHON2_NUMPY_INCLUDE_DIRS       /usr/lib/pymodules/python2.7/numpy/core/include               
      PYTHON2_PACKAGES_PATH            lib/python2.7/dist-packages                                   
