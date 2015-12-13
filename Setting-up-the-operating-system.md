@@ -79,6 +79,11 @@ For this step, you'll need a screw driver that can fit your servos, as well as t
 
 ### Getting Vision working
 
+### Before installing OpenCV
+
+1. Make sure pip was installed (earlier in instructions)
+1. Install numpy: "sudo pip install numpy" (Note this will take awhile, at least 30 minutes)
+
 #### Installing OpenCV
 
 1. On the command line, first start by installing OpenCV build libraries: "sudo apt-get install libopencv-dev"
@@ -174,16 +179,15 @@ At this point, you'll need to change the options to match what our "official" CV
      PYTHON2_INCLUDE_DIR2                                                                           
      PYTHON2_LIBRARY                  /usr/lib/arm-linux-gnueabihf/libpython2.7.so
      PYTHON2_LIBRARY_DEBUG                                                                          
-     PYTHON2_NUMPY_INCLUDE_DIRS       /usr/lib/pymodules/python2.7/numpy/core/include               
-     PYTHON2_PACKAGES_PATH            lib/python2.7/dist-packages                                   
-     PYTHON3_EXECUTABLE               /usr/bin/python3                                              
+     PYTHON2_NUMPY_INCLUDE_DIRS       
+     PYTHON2_PACKAGES_PATH                                              
+     PYTHON3_EXECUTABLE                                                             
      PYTHON3_INCLUDE_DIR                                                                            
      PYTHON3_INCLUDE_DIR2                                                                           
      PYTHON3_LIBRARY                                                                                
      PYTHON3_LIBRARY_DEBUG                                                                          
-     PYTHON3_NUMPY_INCLUDE_DIRS       /usr/lib/python3/dist-packages/numpy/core/include             
-     PYTHON3_PACKAGES_PATH            lib/python3.2/dist-packages                                   
-     SPHINX_BUILD                     SPHINX_BUILD-NOTFOUND                                         
+     PYTHON3_NUMPY_INCLUDE_DIRS       
+     PYTHON3_PACKAGES_PATH            
      VTK_DIR                          VTK_DIR-NOTFOUND                                              
      WEBP_INCLUDE_DIR                 WEBP_INCLUDE_DIR-NOTFOUND                                     
      WITH_1394                        ON                                                            
@@ -195,6 +199,7 @@ At this point, you'll need to change the options to match what our "official" CV
      WITH_FFMPEG                      ON                                                            
      WITH_GDAL                        OFF                                                           
      WITH_GIGEAPI                     ON                                                            
+     WITH_GPHOTO2                     ON
      WITH_GSTREAMER                   ON                                                            
      WITH_GSTREAMER_0_10              OFF                                                           
      WITH_GTK                         ON                                                            
@@ -205,20 +210,32 @@ At this point, you'll need to change the options to match what our "official" CV
      WITH_NVCUVID                     OFF                                                           
      WITH_OPENCL                      ON                                                            
      WITH_OPENCLAMDBLAS               ON                                                            
-     WITH_OPENCLAMDFFT                ON                                                            
+     WITH_OPENCLAMDFFT                ON     
+     WITH_OPENCL_SVM                  OFF                                                  
      WITH_OPENEXR                     ON                                                            
      WITH_OPENGL                      ON                                                            
      WITH_OPENMP                      OFF                                                           
      WITH_OPENNI                      OFF                                                           
      WITH_OPENNI2                     OFF                                                           
-     WITH_PNG                         ON                                                            
+     WITH_PNG                         ON
+     WITH_PTHREADS_PF                 ON                                           
      WITH_PVAPI                       ON                                                            
      WITH_QT                          OFF                                                           
      WITH_TBB                         OFF                                                           
      WITH_TIFF                        ON                                                            
      WITH_UNICAP                      OFF                                                           
-     WITH_V4L                         ON                                                            
+     WITH_V4L                         ON   
+     WITH_VA                          OFF
+     WITH_VA_INTEL                    OFF                                     
      WITH_VTK                         ON                                                            
      WITH_WEBP                        ON                                                            
      WITH_XIMEA                       OFF                                                           
      WITH_XINE                        OFF                                                         
+
+Once you have the config file complete, use "g" to generate the makefile.
+
+The remaining steps are:
+
+1. "Make" the distribution, but use a flag to make it go faster: make -j4
+1. Install opencv, sudo make install
+1. Load the configuratino, sudo ldconfig
