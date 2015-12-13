@@ -238,4 +238,4 @@ The remaining steps are:
 
 1. "Make" the distribution, but use a flag to make it go faster: make -j4
 1. Install opencv, sudo make install
-1. Load the configuratino, sudo ldconfig
+1. Load the configuration, sudo ldconfig
