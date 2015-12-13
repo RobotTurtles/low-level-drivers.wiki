@@ -24,6 +24,7 @@ First things first, you'll want to update your raspberry pi software to be "up t
 
 1. type "sudo apt-get update", the screen should scroll past while it gets updates
 1. type "sudo apt-get upgrade", it will give you a prompt to ask if you really want to upgrade, hit "Y" for yes
+1. Run the Raspberry Config program to expand the file system to the size of your sd card: "sudo raspi-config"
 
 ### [Optional] Configuring Wifi
 
@@ -80,4 +81,144 @@ For this step, you'll need a screw driver that can fit your servos, as well as t
 
 #### Installing OpenCV
 
-1. Install numpy: sudo pip install numpy
+1. On the command line, first start by installing OpenCV build libraries: "sudo apt-get install libopencv-dev"
+1. make a directory: /home/pi/builds
+1. change into that directory, "cd /home/pi/builds"
+1. Clone the latest git repo: "git clone https://github.com/Itseez/opencv.git"
+1. cd opencv
+1. mkdir release
+1. cd release
+1. ccmake ../
+1. Press "c" to start the configuration process.
+
+At this point, you'll need to change the options to match what our "official" CV is. I don't know what that will be yet, but here is a default config that should work:
+
+     ANT_EXECUTABLE                   ANT_EXECUTABLE-NOTFOUND                                       
+     BUILD_CUDA_STUBS                 OFF                                                           
+     BUILD_DOCS                       ON                                                            
+     BUILD_EXAMPLES                   OFF                                                           
+     BUILD_JASPER                     OFF                                                           
+     BUILD_JPEG                       OFF                                                           
+     BUILD_OPENEXR                    OFF                                                           
+     BUILD_PACKAGE                    ON                                                            
+     BUILD_PERF_TESTS                 ON                                                            
+     BUILD_PNG                        OFF                                                           
+     BUILD_SHARED_LIBS                ON                                                            
+     BUILD_TBB                        OFF                                                           
+     BUILD_TESTS                      ON                                                            
+     BUILD_TIFF                       OFF                                                           
+     BUILD_WITH_DEBUG_INFO            ON                                                            
+     BUILD_WITH_DYNAMIC_IPP           OFF
+     BUILD_ZLIB                       OFF                                                           
+     BUILD_opencv_apps                ON                                                            
+     BUILD_opencv_calib3d             ON                                                            
+     BUILD_opencv_core                ON                                                            
+     BUILD_opencv_features2d          ON                                                            
+     BUILD_opencv_flann               ON                                                            
+     BUILD_opencv_highgui             ON                                                            
+     BUILD_opencv_imgcodecs           ON                                                            
+     BUILD_opencv_imgproc             ON                                                            
+     BUILD_opencv_ml                  ON                                                            
+     BUILD_opencv_objdetect           ON                                                            
+     BUILD_opencv_photo               ON                                                            
+     BUILD_opencv_shape               ON                                                            
+     BUILD_opencv_stitching           ON                                                            
+     BUILD_opencv_superres            ON                                                            
+     BUILD_opencv_ts                  ON                                                            
+     BUILD_opencv_video               ON                                                            
+     BUILD_opencv_videoio             ON                                                            
+     BUILD_opencv_videostab           ON                                                            
+     BUILD_opencv_world               OFF                                                           
+     BZIP2_LIBRARIES                  BZIP2_LIBRARIES-NOTFOUND                       
+     CLAMDBLAS_INCLUDE_DIR            CLAMDBLAS_INCLUDE_DIR-NOTFOUND                                
+     CLAMDBLAS_ROOT_DIR               CLAMDBLAS_ROOT_DIR-NOTFOUND                                   
+     CLAMDFFT_INCLUDE_DIR             CLAMDFFT_INCLUDE_DIR-NOTFOUND                                 
+     CLAMDFFT_ROOT_DIR                CLAMDFFT_ROOT_DIR-NOTFOUND                                    
+     CMAKE_BUILD_TYPE                                                                               
+     CMAKE_CONFIGURATION_TYPES        Debug;Release                                                 
+     CMAKE_INSTALL_PREFIX             /usr/local                                                    
+     CUDA_BUILD_CUBIN                 OFF                                                           
+     CUDA_BUILD_EMULATION             OFF                                                           
+     CUDA_HOST_COMPILER               /usr/bin/gcc                                                  
+     CUDA_SDK_ROOT_DIR                CUDA_SDK_ROOT_DIR-NOTFOUND                                    
+     CUDA_SEPARABLE_COMPILATION       OFF                                                           
+     CUDA_TOOLKIT_ROOT_DIR            CUDA_TOOLKIT_ROOT_DIR-NOTFOUND                                
+     CUDA_VERBOSE_BUILD               OFF                                                           
+     DOXYGEN_BUILD                    DOXYGEN_BUILD-NOTFOUND                                        
+     EIGEN_INCLUDE_PATH               /usr/include/eigen3                                           
+     ENABLE_COVERAGE                  OFF                                                           
+     ENABLE_IMPL_COLLECTION           OFF                                                           
+     ENABLE_NEON                      OFF                                                           
+     ENABLE_NOISY_WARNINGS            OFF                                                           
+     ENABLE_OMIT_FRAME_POINTER        ON                                                            
+     ENABLE_PRECOMPILED_HEADERS       ON                                                            
+     ENABLE_PROFILING                 OFF                                                           
+     ENABLE_SOLUTION_FOLDERS          OFF                                                           
+     ENABLE_VFPV3                     OFF                                                           
+     EXECUTABLE_OUTPUT_PATH           /home/pi/builds/opencv/release/bin       
+     GENERATE_ABI_DESCRIPTOR          OFF                     
+     GIGEAPI_INCLUDE_PATH             GIGEAPI_INCLUDE_PATH-NOTFOUND                                 
+     GIGEAPI_LIBRARIES                GIGEAPI_LIBRARIES-NOTFOUND                                    
+     INSTALL_CREATE_DISTRIB           OFF                                                           
+     INSTALL_C_EXAMPLES               OFF                                                           
+     INSTALL_PYTHON_EXAMPLES          OFF                                                           
+     INSTALL_TESTS                    OFF                                                           
+     INSTALL_TO_MANGLED_PATHS         OFF                                                           
+     OPENCV_CONFIG_FILE_INCLUDE_DIR   /home/pi/builds/opencv/release                                
+     OPENCV_EXTRA_MODULES_PATH                                                                      
+     OPENCV_WARNINGS_ARE_ERRORS       OFF                                                           
+     OPENEXR_INCLUDE_PATH             /usr/include/OpenEXR                                          
+     PVAPI_INCLUDE_PATH               PVAPI_INCLUDE_PATH-NOTFOUND                                   
+     PYTHON2_EXECUTABLE               /usr/bin/python2.7                                            
+     PYTHON2_INCLUDE_DIR              /usr/include/python2.7
+     PYTHON2_INCLUDE_DIR2                                                                           
+     PYTHON2_LIBRARY                                                                                
+     PYTHON2_LIBRARY_DEBUG                                                                          
+     PYTHON2_NUMPY_INCLUDE_DIRS       /usr/lib/pymodules/python2.7/numpy/core/include               
+     PYTHON2_PACKAGES_PATH            lib/python2.7/dist-packages                                   
+     PYTHON3_EXECUTABLE               /usr/bin/python3                                              
+     PYTHON3_INCLUDE_DIR                                                                            
+     PYTHON3_INCLUDE_DIR2                                                                           
+     PYTHON3_LIBRARY                                                                                
+     PYTHON3_LIBRARY_DEBUG                                                                          
+     PYTHON3_NUMPY_INCLUDE_DIRS       /usr/lib/python3/dist-packages/numpy/core/include             
+     PYTHON3_PACKAGES_PATH            lib/python3.2/dist-packages                                   
+     SPHINX_BUILD                     SPHINX_BUILD-NOTFOUND                                         
+     VTK_DIR                          VTK_DIR-NOTFOUND                                              
+     WEBP_INCLUDE_DIR                 WEBP_INCLUDE_DIR-NOTFOUND                                     
+     WITH_1394                        ON                                                            
+     WITH_CLP                         OFF                                                           
+     WITH_CUBLAS                      OFF                                                           
+     WITH_CUDA                        ON                                                            
+     WITH_CUFFT                       ON                                                            
+     WITH_EIGEN                       ON                                                            
+     WITH_FFMPEG                      ON                                                            
+     WITH_GDAL                        OFF                                                           
+     WITH_GIGEAPI                     ON                                                            
+     WITH_GSTREAMER                   ON                                                            
+     WITH_GSTREAMER_0_10              OFF                                                           
+     WITH_GTK                         ON                                                            
+     WITH_GTK_2_X                     OFF                                                           
+     WITH_JASPER                      ON                                                            
+     WITH_JPEG                        ON                                                            
+     WITH_LIBV4L                      ON                                                            
+     WITH_NVCUVID                     OFF                                                           
+     WITH_OPENCL                      ON                                                            
+     WITH_OPENCLAMDBLAS               ON                                                            
+     WITH_OPENCLAMDFFT                ON                                                            
+     WITH_OPENEXR                     ON                                                            
+     WITH_OPENGL                      ON                                                            
+     WITH_OPENMP                      OFF                                                           
+     WITH_OPENNI                      OFF                                                           
+     WITH_OPENNI2                     OFF                                                           
+     WITH_PNG                         ON                                                            
+     WITH_PVAPI                       ON                                                            
+     WITH_QT                          OFF                                                           
+     WITH_TBB                         OFF                                                           
+     WITH_TIFF                        ON                                                            
+     WITH_UNICAP                      OFF                                                           
+     WITH_V4L                         ON                                                            
+     WITH_VTK                         ON                                                            
+     WITH_WEBP                        ON                                                            
+     WITH_XIMEA                       OFF                                                           
+     WITH_XINE                        OFF                                                         
