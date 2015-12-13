@@ -1,10 +1,10 @@
 # Pre-requisites
 Before you start, please make sure you have the following:
-- A Raspberry Pi (Currently Raspberry Pi 2 is preferred, though we are investigating the Raspberry Pi Zero. Any Pi should work)
+- A Raspberry Pi (Currently Raspberry Pi 2 is preferred, though we are investigating the Raspberry Pi Zero. While any Pi should work, this guide targets the Raspberry Pi 2)
 - A SD Card (that can fit your Pi), minimum recommended size is 8GB
-- [Optional] A raspberry pi compatible wifi card. We have used the Edimax EW-7811Un, : http://www.amazon.com/gp/product/B003MTTJOY
+- [Optional] A Raspberry Pi compatible wifi card. We have used the Edimax EW-7811Un, : http://www.amazon.com/gp/product/B003MTTJOY
 - A means to connect power the Raspberry Pi, and connect to the internet
-- A separate computer with a USB drive that you can use to burn the raspberry pi image
+- A separate computer with a USB drive that you can use to burn the Raspbian image
 - A computer with ssh capabilities (For windows, you can simply download putty: http://www.chiark.greenend.org.uk/~sgtatham/putty/
 
 # Getting started
@@ -18,18 +18,28 @@ Before you start, please make sure you have the following:
 - "ssh" into your raspberry pi (windows users can use putty), using the hostname above
 - To log into your raspberry pi, by default the userid is "pi" and the password is "raspberry". 
 
-## Configure your raspberry pi
+## Configure your Raspberry Pi
 ### Ensuring everything is "up to date"
 First things first, you'll want to update your raspberry pi software to be "up to date", to do so, you'll want to do the following:
 
-1. Run the Raspberry Config program to expand the file system to the size of your sd card: "sudo raspi-config"
+1. Run the Raspberry Config program to expand the file system to the size of your sd card
+
+    sudo raspi-config
+
 1. Select the first option "Expand Filesystem"
 1. Say okay, and allow it to reboot
-1. type "sudo apt-get update", the screen should scroll past while it gets updates
-1. type "sudo apt-get upgrade", it will give you a prompt to ask if you really want to upgrade, hit "Y" for yes
-1. type "sudo apt-get install rpi-update", this will get the rpi-update software
-1. type "sudo rpi-update", this updates things to the latest firmware. Currently using rpi-4.1.
+1. Make sure you have the latest packages, and upgrade the software to the latest. You'll want to type "Y" to acknowledge the following when prompted.
+
+    sudo apt-get update
+    sudo apt-get upgrade
+
+1. Update your Raspberry Pi Firmware (The software on the board itself):
+
+    sudo apt-get install rpi-update      # This gets the rpi-update software
+    sudo rpi-update                      # This does the actual update, our current version is rpi-4.1.15-v7+
+
 1. Reboot your pi, "sudo reboot"
+
 ### [Optional] Configuring Wifi
 
 1. uninstall dhcpcd5, "sudo apt-get remove dhcpcd5" (This was causing a conflict with wicd-curses)
@@ -40,19 +50,17 @@ First things first, you'll want to update your raspberry pi software to be "up t
 1. Type "C" (Note it being capital) to connect and verify it works, you should see in red text "connected" at the bottom of the screen
 1. Go ahead and exit out of wicd-cureses by typing "Q"
 
-### Basic environment settings
+### Basic Raspbian Environment Setup
 
-There is a set of software that you need to have in the base for everything to work. These include things like git. Here is what you need to do: 
+#### Install some basic developer tools (Type "Yes" when prompted):
 
-#### Get Pip
+    sudo apt-get install build-essential git cmake pkg-config
 
-1.  sudo apt-get install python-dev
-1. curl -O https://bootstrap.pypa.io/get-pip.py
-1. sudo python get-pip.py
+#### Install Pip (This is Python's package management system)
 
-#### Install Git
-
-1. sudo apt-get install git
+    sudo apt-get install python-dev
+    curl -O https://bootstrap.pypa.io/get-pip.py
+    sudo python get-pip.py
 
 ## Turtle Specific Basics
 ### Install Servo Blaster
