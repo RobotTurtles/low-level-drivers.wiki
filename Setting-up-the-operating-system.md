@@ -34,9 +34,10 @@ First things first, you'll want to update your raspberry pi software to be "up t
      sudo apt-get upgrade
 
 1. Update your Raspberry Pi Firmware (The software on the board itself):
+The first step installs software that helps update your RPI software, the second one does the update itself.
 
-    sudo apt-get install rpi-update      # This gets the rpi-update software
-    sudo rpi-update                      # This does the actual update, our current version is rpi-4.1.15-v7+
+    sudo apt-get install rpi-update      
+    sudo rpi-update                     
 
 1. Reboot your pi, "sudo reboot"
 
