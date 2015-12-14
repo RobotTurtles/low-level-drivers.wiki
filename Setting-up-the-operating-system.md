@@ -133,7 +133,6 @@ Numpy takes about 30 minutes to install
           -D OPENCV_EXTRA_MODULES_PATH=~/opencv_contrib-3.0.0/modules \
           -D BUILD_EXAMPLES=ON \
           -D WITH_TPP=ON \
-          -D WITH_OPENMP=ON \
           -D WITH_OPENGL=ON ..
 #### Verify Configuration File is correct
     --   OpenCL:
