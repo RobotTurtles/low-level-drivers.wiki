@@ -121,7 +121,8 @@ Numpy takes about 30 minutes to install
     cd ~/opencv-2.4.12.3/
     mkdir build
     cd build
-    cmake -D CMAKE_BUILD_TYPE=RELEASE \
+    cmake -Wno-dev \
+          -D CMAKE_BUILD_TYPE=RELEASE \
           -D CMAKE_INSTALL_PREFIX=/usr/local \
           -D BUILD_NEW_PYTHON_SUPPORT=ON \
           -D INSTALL_C_EXAMPLES=ON \
@@ -132,23 +133,115 @@ Numpy takes about 30 minutes to install
           -D WITH_OPENGL=ON ..
 
 #### Verify Configuration File is correct
+
+    -- General configuration for OpenCV 2.4.12.2 =====================================
+    --   Version control:               unknown
+    --
+    --   Platform:
+    --     Host:                        Linux 4.1.14-v7+ armv7l
+    --     CMake:                       3.0.2
+    --     CMake generator:             Unix Makefiles
+    --     CMake build tool:            /usr/bin/make
+    --     Configuration:               RELEASE
+    --
+    --   C/C++:
+    --     Built as dynamic libs?:      YES
+    --     C++ Compiler:                /usr/bin/c++  (ver 4.9.2)
+    --     C++ flags (Release):         -fsigned-char -W -Wall -Werror=return-type -Werror=address -Werror=sequence-point     -Wformat -Werror=format-security -Wmissing-declarations -Wundef -Winit-self -Wpointer-arith -Wshadow -Wsign-promo -Wno-narrowing -Wno-delete-non-virtual-dtor -Wno-array-bounds -Wno-aggressive-loop-optimizations -fdiagnostics-show-option -pthread -fomit-frame-pointer -ffunction-sections -O3 -DNDEBUG  -DNDEBUG
+    --     C++ flags (Debug):           -fsigned-char -W -Wall -Werror=return-type -Werror=address -Werror=sequence-point -Wformat -Werror=format-security -Wmissing-declarations -Wundef -Winit-self -Wpointer-arith -Wshadow -Wsign-promo -Wno-narrowing -Wno-delete-non-virtual-dtor -Wno-array-bounds -Wno-aggressive-loop-optimizations -fdiagnostics-show-option -pthread -fomit-frame-pointer -ffunction-sections -g  -O0 -DDEBUG -D_DEBUG
+    --     C Compiler:                  /usr/bin/cc
+    --     C flags (Release):           -fsigned-char -W -Wall -Werror=return-type -Werror=address -Werror=sequence-point -Wformat -Werror=format-security -Wmissing-declarations -Wmissing-prototypes -Wstrict-prototypes -Wundef -Winit-self -Wpointer-arith -Wshadow -Wno-narrowing -Wno-array-bounds -Wno-aggressive-loop-optimizations -fdiagnostics-show-option -pthread -fomit-frame-pointer -ffunction-sections -O3 -DNDEBUG  -DNDEBUG
+    --     C flags (Debug):             -fsigned-char -W -Wall -Werror=return-type -Werror=address -Werror=sequence-point -Wformat -Werror=format-security -Wmissing-declarations -Wmissing-prototypes -Wstrict-prototypes -Wundef -Winit-self -Wpointer-arith -Wshadow -Wno-narrowing -Wno-array-bounds -Wno-aggressive-loop-optimizations -fdiagnostics-show-option -pthread -fomit-frame-pointer -ffunction-sections -g  -O0 -DDEBUG -D_DEBUG
+    --     Linker flags (Release):
+    --     Linker flags (Debug):
+    --     Precompiled headers:         YES
+    --
+    --   OpenCV modules:
+    --     To be built:                 core flann imgproc highgui features2d calib3d ml video legacy objdetect photo gpu ocl nonfree contrib python stitching superres ts videostab
+    --     Disabled:                    world
+    --     Disabled by dependency:      -
+    --     Unavailable:                 androidcamera dynamicuda java viz
+    --
+    --   GUI:
+    --     QT:                          NO
+    --     GTK+ 2.x:                    YES (ver 2.24.25)
+    --     GThread :                    YES (ver 2.42.1)
+    --     GtkGlExt:                    NO
+    --     OpenGL support:              NO
+    --     VTK support:                 NO
+    --
+    --   Media I/O:
+    --     ZLib:                        /usr/lib/arm-linux-gnueabihf/libz.so (ver 1.2.8)
+    --     JPEG:                        /usr/lib/arm-linux-gnueabihf/libjpeg.so (ver )
+    --     PNG:                         /usr/lib/arm-linux-gnueabihf/libpng.so (ver 1.2.50)
+    --     TIFF:                        /usr/lib/arm-linux-gnueabihf/libtiff.so (ver 42 - 4.0.3)
+    --     JPEG 2000:                   /usr/lib/arm-linux-gnueabihf/libjasper.so (ver 1.900.1)
+    --     OpenEXR:                     /usr/lib/arm-linux-gnueabihf/libImath.so /usr/lib/arm-linux-gnueabihf/libIlmImf.so /usr/lib/arm-linux-gnueabihf/libIex.so /usr/lib/arm-linux-gnueabihf/libHalf.so /usr/lib/arm-linux-gnueabihf/libIlmThread.so (ver 1.6.1)
+    --
+    --   Video I/O:
+    --     DC1394 1.x:                  NO
+    --     DC1394 2.x:                  YES (ver 2.2.3)
+    --     FFMPEG:                      YES
+    --       codec:                     YES (ver 56.1.0)
+    --       format:                    YES (ver 56.1.0)
+    --       util:                      YES (ver 54.3.0)
+    --       swscale:                   YES (ver 3.0.0)
+    --       resample:                  YES (ver 2.1.0)
+    --       gentoo-style:              YES
+    --     GStreamer:                   NO
+    --     OpenNI:                      NO
+    --     OpenNI PrimeSensor Modules:  NO
+    --     PvAPI:                       NO
+    --     GigEVisionSDK:               NO
+    --     UniCap:                      NO
+    --     UniCap ucil:                 NO
+    --     V4L/V4L2:                    Using libv4l1 (ver 1.6.0) / libv4l2 (ver 1.6.0)
+    --     XIMEA:                       NO
+    --     Xine:                        NO
+    --
+    --   Other third-party libraries:
+    --     Use IPP:                     NO
+    --     Use Eigen:                   NO
+    --     Use TBB:                     YES (ver 4.3 interface 8002)
+    --     Use OpenMP:                  NO
+    --     Use GCD                      NO
+    --     Use Concurrency              NO
+    --     Use C=:                      NO
+    --     Use Cuda:                    NO
+    --     Use OpenCL:                  YES
+    --
     --   OpenCL:
     --     Version:                     dynamic
-    --     Include path:                /home/pi/opencv-3.0.0/3rdparty/include/opencl/1.2
-    --     Use AMDFFT:                  NO
-    --     Use AMDBLAS:                 NO
-    -- 
-    --   Python 2:
-    --     Interpreter:                 /usr/bin/python2.7 (ver 2.7.9)
+    --     Include path:                /home/pi/opencv-2.4.12.3/3rdparty/include/opencl/1.2
+    --     Use AMD FFT:                 NO
+    --     Use AMD BLAS:                NO
+    --
+    --   Python:
+    --     Interpreter:                 /usr/bin/python2 (ver 2.7.9)
     --     Libraries:                   /usr/lib/arm-linux-gnueabihf/libpython2.7.so (ver 2.7.9)
     --     numpy:                       /usr/local/lib/python2.7/dist-packages/numpy/core/include (ver 1.10.1)
     --     packages path:               lib/python2.7/dist-packages
-    -- 
-    --   Python 3:
-    --     Interpreter:                 /usr/bin/python3.4 (ver 3.4.2)
-    -- 
-
-The output should look like the above (as well as lots of other things)
+    --
+    --   Java:
+    --     ant:                         NO
+    --     JNI:                         NO
+    --     Java tests:                  NO
+    --
+    --   Documentation:
+    --     Build Documentation:         NO
+    --     Sphinx:                      NO
+    --     PdfLaTeX compiler:           NO
+    --     Doxygen:                     NO
+    --
+    --   Tests and samples:
+    --     Tests:                       YES
+    --     Performance tests:           YES
+    --     C/C++ Examples:              YES
+    --
+    --   Install path:                  /usr/local
+    --
+    --   cvconfig.h is in:              /home/pi/opencv-2.4.12.3/build
+    -- -----------------------------------------------------------------
 
 #### Make and Install OpenCV
 Note, the "make" step below will take about 1.5 hours.
