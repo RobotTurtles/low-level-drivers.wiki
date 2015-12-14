@@ -107,12 +107,12 @@ Note: We skip virtual environment setup, as we will be running this semi-autonom
 ### Grab CV source code
 
     cd ~
-    wget -O opencv.zip https://github.com/Itseez/opencv/archive/3.0.0.zip
+    wget -O opencv.zip https://github.com/Itseez/opencv/archive/2.4.12.3.zip
     unzip opencv.zip
 
 ### Grab CV Contrib Repo
 
-    wget -O opencv_contrib.zip https://github.com/Itseez/opencv_contrib/archive/3.0.0.zip
+    wget -O opencv_contrib.zip https://github.com/Itseez/opencv_contrib/archive/2.4.12.3.zip
     unzip opencv_contrib.zip
 
 ### Install Numpy
