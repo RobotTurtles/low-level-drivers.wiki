@@ -90,7 +90,7 @@ For more information on calibrating the servos, refer to the mid-level-routines 
 
 Before installing OpenCV, ensure that you have already installed the dev tools above. 
 
-The instructions below are adapted from Pyimagesearch.com, original article is here: http://www.pyimagesearch.com/2015/10/26/how-to-install-opencv-3-on-raspbian-jessie/
+The instructions below are adapted from Pyimagesearch.com, original article is here: http://www.pyimagesearch.com/2015/02/23/install-opencv-and-python-on-your-raspberry-pi-2-and-b/
 
 Note: We skip virtual environment setup, as we will be running this semi-autonomously
 
