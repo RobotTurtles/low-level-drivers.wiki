@@ -118,7 +118,7 @@ Note: We skip virtual environment setup, as we will be running this semi-autonom
 ### Install Numpy
 Numpy takes about 30 minutes to install
 
-    pip install numpy
+    sudo pip install numpy
 
 ### Compile and install OpenCV
 
