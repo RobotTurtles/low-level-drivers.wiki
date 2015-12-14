@@ -102,7 +102,7 @@ Note: We skip virtual environment setup, as we will be running this semi-autonom
 
 1. Install the Python Header Files
 
-    sudo apt-get install python2.7-dev python3-dev
+    sudo apt-get install python2.7-dev
 
 ### Grab CV source code
 
