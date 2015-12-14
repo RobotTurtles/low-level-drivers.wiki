@@ -134,6 +134,23 @@ Numpy takes about 30 minutes to install
           -D BUILD_EXAMPLES=ON \
           -D WITH_OPENGL=ON ..
 #### Verify Configuration File is correct
+    --   OpenCL:
+    --     Version:                     dynamic
+    --     Include path:                /home/pi/opencv-3.0.0/3rdparty/include/opencl/1.2
+    --     Use AMDFFT:                  NO
+    --     Use AMDBLAS:                 NO
+    -- 
+    --   Python 2:
+    --     Interpreter:                 /usr/bin/python2.7 (ver 2.7.9)
+    --     Libraries:                   /usr/lib/arm-linux-gnueabihf/libpython2.7.so (ver 2.7.9)
+    --     numpy:                       /usr/local/lib/python2.7/dist-packages/numpy/core/include (ver 1.10.1)
+    --     packages path:               lib/python2.7/dist-packages
+    -- 
+    --   Python 3:
+    --     Interpreter:                 /usr/bin/python3.4 (ver 3.4.2)
+    -- 
+
+The output should look like the above (as well as lots of other things)
 
 #### Make and Install OpenCV
 Note, the "make" step below will take about 1.5 hours.
