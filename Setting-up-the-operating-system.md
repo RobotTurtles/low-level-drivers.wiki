@@ -28,11 +28,7 @@ First things first, you'll want to update your raspberry pi software to be "up t
 
 1. Select the first option "Expand Filesystem"
 1. Say okay, and allow it to reboot
-1. Make sure you have the latest packages, and upgrade the software to the latest. You'll want to type "Y" to acknowledge the following when prompted.
-
-     sudo apt-get update
-     sudo apt-get upgrade
-
+1. Make sure you have the latest packages, and upgrade the software to the latest `sudo update`. You'll want to type "Y" to acknowledge the following when prompted.`sudo upgrade`
 1. Update your Raspberry Pi Firmware (The software on the board itself):
 The first step installs software that helps update your RPI software, the second one does the update itself.
 
