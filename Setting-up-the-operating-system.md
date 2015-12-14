@@ -110,11 +110,6 @@ Note: We skip virtual environment setup, as we will be running this semi-autonom
     wget -O opencv.zip https://github.com/Itseez/opencv/archive/2.4.12.3.zip
     unzip opencv.zip
 
-### Grab CV Contrib Repo
-
-    wget -O opencv_contrib.zip https://github.com/Itseez/opencv_contrib/archive/2.4.12.3.zip
-    unzip opencv_contrib.zip
-
 ### Install Numpy
 Numpy takes about 30 minutes to install
 
@@ -123,18 +118,19 @@ Numpy takes about 30 minutes to install
 ### Compile and install OpenCV
 
 #### Setup Configuration File
-    cd ~/opencv-3.0.0/
+    cd ~/opencv-2.4.12.3/
     mkdir build
     cd build
     cmake -D CMAKE_BUILD_TYPE=RELEASE \
           -D CMAKE_INSTALL_PREFIX=/usr/local \
+          -D BUILD_NEW_PYTHON_SUPPORT=ON \
           -D INSTALL_C_EXAMPLES=ON \
-          -D INSTALL_PYTHON_EXAMPLES=ON \
-          -D OPENCV_EXTRA_MODULES_PATH=~/opencv_contrib-3.0.0/modules \
+          -D INSTALL_PYTHON_EXAMPLES=ON  \
           -D BUILD_EXAMPLES=ON \
           -D WITH_TBB=ON \
           -D BUILD_TBB=ON \
           -D WITH_OPENGL=ON ..
+
 #### Verify Configuration File is correct
     --   OpenCL:
     --     Version:                     dynamic
