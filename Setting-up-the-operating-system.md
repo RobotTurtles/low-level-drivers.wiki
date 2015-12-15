@@ -260,3 +260,6 @@ Install zbar libraries:
 
     sudo apt-get install libzbar0 libzbar-dev
     sudo pip install zbarlight
+
+# What's Next?
+To configure the mid-level-routines, go here: https://github.com/RobotTurtles/mid-level-routines/wiki/Installing-the-Mid-Level-Routines
