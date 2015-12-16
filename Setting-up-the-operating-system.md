@@ -261,5 +261,10 @@ Install zbar libraries:
     sudo apt-get install libzbar0 libzbar-dev
     sudo pip install zbarlight
 
+## Install "Pillow", Python's image library
+
+    sudo apt-get install libjpeg-dev
+    sudo pip install pillow
+
 # What's Next?
 To configure the mid-level-routines, go here: https://github.com/RobotTurtles/mid-level-routines/wiki/Installing-the-Mid-Level-Routines
